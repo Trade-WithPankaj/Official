@@ -313,7 +313,7 @@ src="https://www.facebook.com/tr?id=751007734496224&ev=PageView&noscript=1"
                     <div class="logo">
                         <img id="logo-image" src="Pankaj.jpg" alt="Educational Channel Logo" loading="lazy">
                     </div>
-                    <a id="telegram-link" onclick="trackSubscribe()" class="cta" href="#">Join Free Telegram</a>
+                    <a id="telegram-link" onclick="trackSubscribe(event)" class="cta" href="#">Join Free Telegram</a>
                     <div class="feature-card">
                        <p class="blue"><span class="emoji">📞</span> Daily Free Nifty, Banknifty, Stock Calls! 📈🔔</p>
                     </div>
@@ -344,12 +344,26 @@ src="https://www.facebook.com/tr?id=751007734496224&ev=PageView&noscript=1"
             document.getElementById('logo-image').src = config.imageSrc;
             document.getElementById('telegram-link').href = config.telegramLink;
         });
-    </script>
+        
+   function trackSubscribe(event) {
+    event.preventDefault();
 
-        <script>
-        function trackSubscribe() {
-            fbq('track', 'Subscribe');
-        }
-    </script>
+    const telegramUrl = config.telegramLink;
+
+    if (localStorage.getItem('telegram_subscribed') === 'true') {
+        window.open(telegramUrl, "_blank");
+        return;
+    }
+
+    if (typeof fbq === "function") {
+        fbq('track', 'Subscribe');
+        localStorage.setItem('telegram_subscribed', 'true');
+    }
+
+    setTimeout(function() {
+        window.open(telegramUrl, "_blank");
+    }, 400);
+}
+</script>
 
 </body></html>
